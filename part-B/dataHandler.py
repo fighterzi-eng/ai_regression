@@ -5,11 +5,7 @@ from sklearn.preprocessing import LabelEncoder, StandardScaler
 
 
 class DataHandler:
-    """Loads GTZAN features_30_sec.csv and prepares it for the network.
 
-    X arrays have shape (features, samples).
-    Y arrays are one-hot with shape (classes, samples).
-    """
 
     def __init__(self, csv_path="features_30_sec.csv", seed=42):
         self.csv_path = csv_path

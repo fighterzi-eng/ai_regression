@@ -100,6 +100,7 @@ class NeuralNetwork:
             else:
                 wait += 1
                 if wait >= patience:
+                    print("stopped at ",epoch)
                     break
 
         self.save_weights("weights/last.json")
