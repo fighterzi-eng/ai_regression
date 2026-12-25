@@ -17,7 +17,7 @@ class Layer:
         if self.weights is None:
             in_features = inputs.shape[0]
             w = self.rng.standard_normal((self.out_features, in_features), dtype=np.float32)
-            w *= np.sqrt(2 / in_features)    # He initialization
+            w *= np.sqrt(2 / in_features)    
             b = np.zeros((self.out_features, 1), dtype=np.float32)
             self.weights = np.hstack([w, b])
 

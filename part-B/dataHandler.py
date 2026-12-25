@@ -27,14 +27,11 @@ class DataHandler:
         return X, y
 
     def split(self, X, y):
-        # 70% train, 30% held out
-        X_train, X_temp, y_train, y_temp = train_test_split(
-            X, y, test_size=0.30, stratify=y, random_state=self.seed
-        )
-        # split the held-out part in half: 15% validation, 15% test
-        X_val, X_test, y_val, y_test = train_test_split(
-            X_temp, y_temp, test_size=0.50, stratify=y_temp, random_state=self.seed
-        )
+        X_temp, X_test, y_temp, y_test = train_test_split(X, y, test_size=0.15, random_state=42)
+
+        # 2. Split the remaining 85% into train (70% total) and validation (15% total)
+        # Calculation: 0.15 / (1 - 0.15) ≈ 0.1765
+        X_train, X_val, y_train, y_val = train_test_split(X_temp, y_temp, test_size=0.1765, random_state=42)
         return (X_train, y_train), (X_val, y_val), (X_test, y_test)
 
     def one_hot(self, y):
