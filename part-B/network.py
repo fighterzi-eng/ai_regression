@@ -66,8 +66,9 @@ class NeuralNetwork:
             self.set_weights(json.load(f))
 
     # x: (features, N), y: one-hot (classes, N)
+    # patience=None disables early stopping and runs all epochs.
     def train(self, batchSize, lr, trainx, trainy, validx, validy, epochs,
-              patience, seed=42):
+              patience, seed=42, save=True):
         rng = np.random.default_rng(seed)
         n = trainx.shape[1]
         trainloss = []
@@ -99,13 +100,17 @@ class NeuralNetwork:
                 wait = 0
             else:
                 wait += 1
-                if wait >= patience:
-                    print("stopped at ",epoch)
+                if patience is not None and wait >= patience:
+                    print("stopped at epoch", epoch + 1)
                     break
 
-        self.save_weights("weights/last.json")
-        if best_weights is not None:
-            self.set_weights(best_weights)  # keep the best model
-            self.save_weights("weights/best.json")
+        if save:
+            self.save_weights("weights/last.json")
+
+        # Restore the best validation weights only when early stopping is used.
+        if patience is not None and best_weights is not None:
+            self.set_weights(best_weights)
+            if save:
+                self.save_weights("weights/best.json")
 
         return trainloss, validloss
