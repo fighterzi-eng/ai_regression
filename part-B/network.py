@@ -67,8 +67,7 @@ class NeuralNetwork:
 
     # x: (features, N), y: one-hot (classes, N)
     # patience=None disables early stopping and runs all epochs.
-    def train(self, batchSize, lr, trainx, trainy, validx, validy, epochs,
-              patience, seed=42, save=True):
+    def train(self, batchSize, lr, trainx, trainy, validx, validy, epochs, patience, seed=42, save=True):
         rng = np.random.default_rng(seed)
         n = trainx.shape[1]
         trainloss = []
